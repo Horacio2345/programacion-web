@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - La Económica</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav">
+            <a class="brand" asp-controller="Home" asp-action="Index">La Económica</a>
+            <nav>
+                <a asp-controller="Home" asp-action="Index">Inicio</a>
+                <a asp-controller="Productos" asp-action="Index">Productos</a>
+                <a href="/promociones-del-mes">Promociones</a>
+                <a href="/sitemap.xml">Sitemap XML</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        @RenderBody()
+    </main>
+    <footer class="footer">
+        <div class="container">La Económica de Doña Martha · Proyecto académico ASP.NET Core MVC</div>
+    </footer>
+</body>
+</html>

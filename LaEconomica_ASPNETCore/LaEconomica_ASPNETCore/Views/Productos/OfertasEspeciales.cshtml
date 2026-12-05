@@ -1,0 +1,21 @@
+@model IEnumerable<Producto>
+@{
+    ViewData["Title"] = "Promociones del mes";
+}
+<section class="page-heading">
+    <p class="eyebrow">Promoción especial</p>
+    <h1>Promociones del mes</h1>
+    <p class="notice">@ViewData["Message"]</p>
+    <p>Esta página utiliza la ruta personalizada <code>/promociones-del-mes</code>.</p>
+</section>
+<div class="product-grid">
+@foreach (var producto in Model)
+{
+    <article class="product-card offer">
+        <span class="tag">Oferta</span>
+        <h2>@producto.Nombre</h2>
+        <p>@producto.Descripcion</p>
+        <strong>Bs @producto.Precio.ToString("0.00")</strong>
+    </article>
+}
+</div>

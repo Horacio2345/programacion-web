@@ -1,0 +1,20 @@
+@model IEnumerable<Producto>
+@{
+    ViewData["Title"] = "Productos";
+}
+<section class="page-heading">
+    <p class="eyebrow">Catálogo</p>
+    <h1>Productos de La Económica</h1>
+    <p>Listado demostrativo de productos disponibles en la tienda.</p>
+</section>
+<div class="product-grid">
+@foreach (var producto in Model)
+{
+    <article class="product-card">
+        <span class="tag">@(producto.EnOferta ? "En oferta" : "Precio regular")</span>
+        <h2>@producto.Nombre</h2>
+        <p>@producto.Descripcion</p>
+        <strong>Bs @producto.Precio.ToString("0.00")</strong>
+    </article>
+}
+</div>
